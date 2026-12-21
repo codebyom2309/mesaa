@@ -1,0 +1,6 @@
+{
+  "name": "KĀRYA — Restaurant ERP Management System",
+  "description": "Swiss-minimalist Restaurant ERP uniting live floor telemetry, BOM-synced POS & KDS, auto-procurement inventory, and automated P&L.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

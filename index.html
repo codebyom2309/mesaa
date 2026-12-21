@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MESA. — Multi-Portal Restaurant Operating System</title>
+  <meta name="description" content="MESA. is a multi-portal, locally synchronized restaurant ERP uniting Customer QR Ordering, Counter POS, Kitchen KDS, Inventory BOM, Automated P&L, and Master Admin." />
+  <meta property="og:title" content="MESA. — Multi-Portal Restaurant Operating System" />
+  <meta property="og:description" content="One Operating System. Six Specialized Portals. Real-time local sync across Citizen QR, POS, KDS, Inventory, Finance, and Admin." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Architectural Background Grid & Subtle Ambient Backlight -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-crimson" aria-hidden="true"></div>
+
+  <!-- Strengthened Top Fade Shield -->
+  <div class="top-fade-mask" aria-hidden="true"></div>
+
+  <!-- Floating Liquid-Glass Portal Top Bar (Strictly Isolated Per Portal) -->
+  <header class="nav-capsule" role="banner">
+    <div class="nav-left">
+      <a href="#home" class="brand-mark" id="nav-home-link" data-portal-link="home" aria-label="MESA. System Hub">
+        <span class="monogram" aria-hidden="true">M.</span>
+        <span class="brand-label">MESA<span class="brand-dot">.</span></span>
+      </a>
+
+      <button type="button" class="hub-back-pill" id="btn-back-hub" hidden aria-label="Return to Mesa Hub">
+        <span aria-hidden="true">←</span>
+        <span class="hub-label-desktop">Mesa Hub</span>
+        <span class="hub-label-mobile">Hub</span>
+      </button>
+
+      <div class="portal-badge" id="nav-portal-badge" hidden>
+        <span class="status-dot status-crimson" aria-hidden="true"></span>
+        <span id="nav-portal-name">Customer QR</span>
+      </div>
+    </div>
+
+    <div class="nav-center" id="nav-home-tagline">
+      <span class="mono meta-inline">ONE OS · SIX PORTALS · LIVE SYNC</span>
+    </div>
+
+    <div class="nav-mobile-title" id="nav-mobile-title">MESA.</div>
+
+    <div class="nav-actions">
+      <div class="live-sync-pill" id="nav-sync-pill" title="Cross-tab local synchronization active">
+        <span class="status-dot status-healthy" aria-hidden="true"></span>
+        <span class="mono">LIVE</span>
+      </div>
+
+      <a href="#home" target="_blank" rel="noopener noreferrer" class="newtab-pill" id="btn-open-new-tab" aria-label="Open current portal in a new tab" title="Open Portal in New Tab">
+        <span class="newtab-label">Split Tab</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
+      <button type="button" class="icon-btn" id="btn-command-palette" aria-label="Open Portal Switcher (Ctrl+K)" title="Portal Switcher (Ctrl+K)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="theme-toggle" id="btn-theme-toggle" aria-label="Toggle Light or Dark Theme" title="Toggle Theme">
+        <span class="theme-thumb" aria-hidden="true">
+          <svg class="icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main">
+    <!-- =========================================================
+         PORTAL 0: #home (MESA. Landing Page & System Gateway)
+         ========================================================= -->
+    <section class="portal-view active" id="portal-home" data-portal="home" aria-labelledby="home-heading">
+      <div class="hero-gateway glass-card reveal-item">
+        <div class="hud-bracket hud-tl" aria-hidden="true"></div>
+        <div class="hud-bracket hud-tr" aria-hidden="true"></div>
+        <div class="hud-bracket hud-bl" aria-hidden="true"></div>
+        <div class="hud-bracket hud-br" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">MESA. RESTAURANT OPERATING SYSTEM · V3.0</p>
+          <h1 id="home-heading" class="hero-display">One Operating System.<br />Six Specialized Portals.</h1>
+          <p class="hero-sub">
+            Zero shared-dashboard clutter. Every stakeholder operates inside an isolated, real-time workspace synchronized across browser tabs via atomic local storage &amp; BroadcastChannel.
+          </p>
+          <div class="hero-ctas">
+            <button type="button" class="btn-crimson-glow" id="home-cta-citizen">
+              Launch Customer QR App <span aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="btn-solid-white" id="home-cta-admin">
+              Open Master Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Restaurant Pulse Strip -->
+        <div class="pulse-strip" aria-label="Live Restaurant Pulse">
+          <div class="pulse-cell">
+            <span class="meta-label">PENDING TOKENS</span>
+            <strong class="mono pulse-val text-crimson" id="pulse-pending-tokens">0</strong>
+            <span class="pulse-sub">Awaiting counter payment</span>
+          </div>
+          <div class="pulse-cell">
+            <span class="meta-label">KITCHEN KOTs · ETA</span>
+            <strong class="mono pulse-val" id="pulse-kitchen-kots">0</strong>
+            <span class="pulse-sub" id="pulse-eta-sub">Est. prep wait</span>
+          </div>
+          <div class="pulse-cell">
+            <span class="meta-label">TODAY'S REVENUE</span>
+            <strong class="mono pulse-val" id="pulse-revenue">₹0</strong>
+            <span class="pulse-sub">Paid &amp; settled bills</span>
+          </div>
+          <div class="pulse-cell">
+            <span class="meta-label">CRITICAL STOCK</span>
+            <strong class="mono pulse-val text-crimson" id="pulse-critical-stock">0</strong>
+            <span class="pulse-sub">Ingredients at/below ROP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-Step Interactive End-to-End Ripple Flow Bar -->
+      <section class="glass-card ripple-bar-card reveal-item" aria-labelledby="ripple-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">ATOMIC CROSS-PORTAL EVENT PIPELINE</p>
+            <h2 id="ripple-heading" class="section-title">End-to-End Service Ripple</h2>
+          </div>
+          <span class="mono meta-label">CLICK ANY STAGE TO OPEN PORTAL</span>
+        </div>
+        <div class="ripple-steps-grid" id="home-ripple-steps"></div>
+      </section>
+
+      <!-- 6 Dedicated Portal Gateway Cards -->
+      <section class="portals-grid reveal-item" aria-label="Dedicated Stakeholder Portals" id="home-portal-cards"></section>
+    </section>
+
+    <!-- =========================================================
+         PORTAL 1: #citizen (Dedicated Citizen / Customer Mobile App)
+         ========================================================= -->
+    <section class="portal-view" id="portal-citizen" data-portal="citizen" hidden aria-labelledby="citizen-heading">
+      <div class="citizen-desktop-bar reveal-item">
+        <div>
+          <p class="eyebrow">CITIZEN SELF-ORDERING EXPERIENCE</p>
+          <h1 id="citizen-heading" class="section-title">Tabletop QR &amp; Pay-Later Token</h1>
+        </div>
+        <div class="segmented-rail" id="citizen-frame-rail" role="tablist" aria-label="Viewport Display Mode">
+          <div class="rail-glider" id="citizen-frame-glider" aria-hidden="true"></div>
+          <button type="button" class="rail-pill active" data-citizen-frame="mobile">Mobile Frame (390px)</button>
+          <button type="button" class="rail-pill" data-citizen-frame="full">Full Width</button>
+        </div>
+      </div>
+
+      <div class="citizen-stage" id="citizen-stage">
+        <div class="citizen-phone-frame" id="citizen-phone-frame">
+          <div class="phone-notch" aria-hidden="true">
+            <span class="notch-speaker"></span>
+          </div>
+
+          <div class="citizen-app-shell">
+            <!-- Customer App Internal Header (ZERO ERP Chrome) -->
+            <div class="citizen-app-top">
+              <div class="citizen-brand">
+                <span class="monogram monogram-sm">M.</span>
+                <div>
+                  <strong class="citizen-title">MESA. Kitchen</strong>
+                  <span class="citizen-table-pill mono" id="citizen-active-context">QR CHECK-IN</span>
+                </div>
+              </div>
+              <div class="citizen-top-tabs">
+                <button type="button" class="citizen-tab-btn active" data-citizen-screen="qr">QR</button>
+                <button type="button" class="citizen-tab-btn" data-citizen-screen="menu">Menu</button>
+                <button type="button" class="citizen-tab-btn" data-citizen-screen="tracker">
+                  Token <span class="citizen-badge" id="citizen-token-badge" hidden>1</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Screen A: QR Scan Simulator -->
+            <div class="citizen-screen" id="citizen-screen-qr">
+              <div class="qr-card">
+                <p class="eyebrow">STEP 01 · TABLE CHECK-IN</p>
+                <h2 class="citizen-h2">Scan to Order &amp; Pay at Counter</h2>
+                <p class="citizen-muted">Select your dining table or takeaway lane to scan the tabletop QR standee.</p>
+
+                <div class="qr-viewfinder" id="citizen-qr-viewfinder">
+                  <div class="hud-bracket hud-tl" aria-hidden="true"></div>
+                  <div class="hud-bracket hud-tr" aria-hidden="true"></div>
+                  <div class="hud-bracket hud-bl" aria-hidden="true"></div>
+                  <div class="hud-bracket hud-br" aria-hidden="true"></div>
+                  <div class="qr-laser-line" id="citizen-qr-laser" aria-hidden="true"></div>
+                  <div class="qr-svg-box" id="citizen-qr-svg-wrap" aria-label="Generated tabletop QR code"></div>
+                </div>
+
+                <div class="qr-eta-chip mono" id="citizen-qr-eta">Live Kitchen ETA: ~12 min</div>
+
+                <div class="qr-table-grid" id="citizen-qr-table-grid"></div>
+
+                <button type="button" class="btn-crimson-glow btn-full" id="btn-citizen-scan">
+                  Scan Table QR <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Screen B: Customer Menu & Cart -->
+            <div class="citizen-screen" id="citizen-screen-menu" hidden>
+              <div class="citizen-menu-controls">
+                <div class="input-icon-wrap">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                  <input type="text" id="citizen-search" class="text-input" placeholder="Search dishes..." autocomplete="off" aria-label="Search customer menu" />
+                </div>
+                <button type="button" class="veg-toggle-btn" id="btn-citizen-veg" aria-pressed="false">
+                  <span class="fssai-badge fssai-veg" aria-hidden="true"></span>
+                  <span>Veg Only</span>
+                </button>
+              </div>
+
+              <div class="citizen-cat-scroll" id="citizen-cat-pills"></div>
+              <div class="citizen-dish-list" id="citizen-dish-list"></div>
+
+              <!-- Smart Margin-Aware Upsell Strip -->
+              <div class="citizen-upsell-strip" id="citizen-upsell-strip" hidden></div>
+
+              <!-- Sticky Bottom Mobile Cart Bar -->
+              <div class="citizen-cart-dock" id="citizen-cart-dock">
+                <div class="citizen-cart-summary">
+                  <span class="mono" id="citizen-cart-count">0 items</span>
+                  <strong class="mono" id="citizen-cart-total">₹0.00</strong>
+                </div>
+                <button type="button" class="btn-crimson-glow" id="btn-citizen-checkout" disabled>
+                  Generate Token ↗
+                </button>
+              </div>
+            </div>
+
+            <!-- Screen C: Scannable Pay-Later Token Pass & Live Tracker -->
+            <div class="citizen-screen" id="citizen-screen-tracker" hidden>
+              <div id="citizen-tracker-content"></div>
+            </div>
+
+            <!-- Dish Detail / Customise Bottom Sheet inside Citizen Phone Shell -->
+            <div class="sheet-backdrop" id="citizen-sheet-backdrop" hidden>
+              <div class="citizen-bottom-sheet" id="citizen-dish-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-dish-title"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Companion Card: Tabletop QR Standee & Live Sync Status -->
+        <aside class="glass-card citizen-standee-card" id="citizen-standee-card" aria-label="Tabletop QR Standee and Live Sync Status">
+          <div class="hud-bracket hud-tl" aria-hidden="true"></div>
+          <div class="hud-bracket hud-tr" aria-hidden="true"></div>
+          <div class="hud-bracket hud-bl" aria-hidden="true"></div>
+          <div class="hud-bracket hud-br" aria-hidden="true"></div>
+
+          <div>
+            <p class="eyebrow">TABLETOP QR STANDEE PREVIEW</p>
+            <h2 class="section-title" id="standee-table-title">Table T4 · Digital Standee</h2>
+          </div>
+
+          <div class="standee-plaque">
+            <div class="standee-header">
+              <span class="monogram monogram-sm">M.</span>
+              <span class="mono">SCAN · ORDER · PAY AT COUNTER</span>
+            </div>
+            <div class="standee-qr-wrap" id="standee-qr-svg-wrap" aria-hidden="true"></div>
+            <div class="standee-table-code mono" id="standee-table-badge">TABLE T4</div>
+          </div>
+
+          <div class="standee-sync-rows">
+            <div class="standee-sync-row">
+              <span class="meta-label">LIVE SYNC ENGINE</span>
+              <span class="status-badge"><span class="status-dot status-healthy"></span><span>BroadcastChannel Active</span></span>
+            </div>
+            <div class="standee-sync-row">
+              <span class="meta-label">DYNAMIC KITCHEN ETA</span>
+              <strong class="mono" id="standee-live-eta">~12 min</strong>
+            </div>
+            <div class="standee-sync-row">
+              <span class="meta-label">ACTIVE CITIZEN TOKEN</span>
+              <strong class="mono text-crimson" id="standee-active-token">#TK-108 · PENDING</strong>
+            </div>
+          </div>
+
+          <p class="citizen-muted">
+            Orders placed in this mobile frame soft-reserve BOM ingredients immediately and appear live in Counter POS for QR verification.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PORTAL 2: #pos (Dedicated Cashier Counter POS)
+         ========================================================= -->
+    <section class="portal-view" id="portal-pos" data-portal="pos" hidden aria-labelledby="pos-heading">
+      <div class="view-header reveal-item">
+        <div>
+          <p class="eyebrow">COUNTER CASHIER WORKSPACE</p>
+          <h1 id="pos-heading" class="display-title">Counter POS</h1>
+        </div>
+        <div class="segmented-rail" id="pos-mode-rail" role="tablist" aria-label="Counter POS Mode">
+          <div class="rail-glider" id="pos-mode-glider" aria-hidden="true"></div>
+          <button type="button" class="rail-pill active" role="tab" aria-selected="true" data-pos-tab="tokens">
+            Pending Tokens
+            <span class="pill-count pill-crimson" id="pos-pending-badge">0</span>
+          </button>
+          <button type="button" class="rail-pill" role="tab" aria-selected="false" data-pos-tab="walkin">
+            Manual Walk-In POS
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-View A: Pending Tokens Desk -->
+      <div id="pos-panel-tokens" class="pos-subpanel">
+        <div class="pos-tokens-layout">
+          <div class="pos-tokens-left-col">
+            <div class="glass-card tokens-queue-card">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">CITIZEN PAY-LATER QUEUE</p>
+                  <h2 class="section-title">Unpaid Tokens</h2>
+                </div>
+                <div class="pos-queue-tools">
+                  <button type="button" class="btn-crimson-glow btn-sm" id="btn-pos-scan-qr">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"></path></svg>
+                    <span>Scan Customer Token QR</span>
+                  </button>
+                  <div class="input-icon-wrap pos-search-compact">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                    <input type="text" id="pos-token-search" class="text-input" placeholder="Search #TK-..." autocomplete="off" aria-label="Search pending tokens" />
+                  </div>
+                </div>
+              </div>
+              <div class="token-queue-list" id="pos-token-queue-list"></div>
+            </div>
+
+            <!-- Recent Settled Bills Strip -->
+            <div class="glass-card section-block">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">SETTLED INVOICE ARCHIVE</p>
+                  <h2 class="section-title">Recent Settled Bills</h2>
+                </div>
+                <span class="mono meta-label">1-CLICK THERMAL REPRINT</span>
+              </div>
+              <div class="recent-bills-list" id="pos-recent-bills"></div>
+            </div>
+          </div>
+
+          <aside class="glass-card token-checkout-card" id="pos-token-inspector" aria-label="Token Verification and Payment"></aside>
+        </div>
+      </div>
+
+      <!-- Sub-View B: Manual Walk-In POS -->
+      <div id="pos-panel-walkin" class="pos-subpanel" hidden>
+        <div class="pos-layout">
+          <div class="pos-menu-col">
+            <div class="glass-card pos-toolbar">
+              <div class="custom-select-wrap">
+                <span class="meta-label">QUICK TABLE / TAKEAWAY SELECTOR</span>
+                <div class="pos-table-pills" id="pos-walkin-table-pills" role="radiogroup" aria-label="Select Table or Takeaway"></div>
+              </div>
+
+              <div class="pos-toolbar-top">
+                <div class="custom-select-wrap">
+                  <span class="meta-label">SELECTED TABLE STATUS</span>
+                  <div class="custom-dropdown" id="pos-table-dropdown">
+                    <button type="button" class="dropdown-trigger" id="pos-table-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span id="pos-table-label">T2 · Available (2P)</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                    </button>
+                    <div class="dropdown-popover" id="pos-table-popover" role="listbox" hidden></div>
+                  </div>
+                </div>
+                <div class="pos-search-wrap">
+                  <label for="pos-dish-search" class="meta-label">FILTER MENU</label>
+                  <div class="input-icon-wrap">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                    <input type="text" id="pos-dish-search" class="text-input" placeholder="Search dishes..." autocomplete="off" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="segmented-rail category-rail" id="pos-category-rail" role="tablist" aria-label="Walk-in Menu Categories">
+                <div class="rail-glider" id="pos-cat-glider" aria-hidden="true"></div>
+                <button type="button" class="rail-pill active" data-pos-cat="All">All</button>
+                <button type="button" class="rail-pill" data-pos-cat="Mains">Mains</button>
+                <button type="button" class="rail-pill" data-pos-cat="Starters">Starters</button>
+                <button type="button" class="rail-pill" data-pos-cat="Breads & Rice">Breads &amp; Rice</button>
+                <button type="button" class="rail-pill" data-pos-cat="Continental">Continental</button>
+                <button type="button" class="rail-pill" data-pos-cat="Beverages">Beverages</button>
+              </div>
+            </div>
+
+            <div class="pos-dish-grid" id="pos-dish-grid"></div>
+          </div>
+
+          <aside class="glass-card pos-cart-panel" aria-label="Walk-in Counter Cart">
+            <div class="cart-head">
+              <div>
+                <p class="eyebrow">COUNTER WALK-IN TICKET</p>
+                <h2 class="section-title" id="cart-target-title">Table T2</h2>
+              </div>
+              <button type="button" class="btn-ghost-sm" id="btn-clear-cart">Clear</button>
+            </div>
+
+            <div class="cart-items-list" id="pos-cart-items"></div>
+
+            <div class="cart-coupon-row">
+              <label for="pos-coupon-input" class="sr-only">Promo Code</label>
+              <input type="text" id="pos-coupon-input" class="text-input" placeholder="Coupon (FEST10 / STAFF15)" autocomplete="off" />
+              <button type="button" class="btn-ghost-sm" id="btn-apply-coupon">Apply</button>
+            </div>
+            <p class="inline-msg" id="pos-coupon-feedback" aria-live="polite"></p>
+
+            <div class="cart-breakdown">
+              <div class="bill-line"><span>Subtotal</span><span class="mono" id="bill-subtotal">₹0.00</span></div>
+              <div class="bill-line"><span>Discount <span class="mono" id="bill-discount-label"></span></span><span class="mono" id="bill-discount">-₹0.00</span></div>
+              <div class="bill-line"><span>CGST (2.5%)</span><span class="mono" id="bill-cgst">₹0.00</span></div>
+              <div class="bill-line"><span>SGST (2.5%)</span><span class="mono" id="bill-sgst">₹0.00</span></div>
+              <div class="bill-line bill-total"><span>Grand Total</span><span class="mono" id="bill-total">₹0.00</span></div>
+            </div>
+
+            <div class="split-bill-box">
+              <div class="split-top">
+                <span class="meta-label">SPLIT BILL BY GUESTS</span>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" id="btn-split-dec" aria-label="Decrease guest count">−</button>
+                  <span class="mono stepper-val" id="split-guest-count">1</span>
+                  <button type="button" class="stepper-btn" id="btn-split-inc" aria-label="Increase guest count">+</button>
+                </div>
+              </div>
+              <div class="split-result">
+                <span>Per-Guest Share</span>
+                <strong class="mono" id="bill-per-guest">₹0.00</strong>
+              </div>
+            </div>
+
+            <div class="payment-mode-box">
+              <span class="meta-label">PAYMENT TENDER</span>
+              <div class="payment-pills" role="radiogroup" aria-label="Payment Tender">
+                <button type="button" class="pay-pill active" data-pay-mode="UPI" aria-checked="true" role="radio">UPI</button>
+                <button type="button" class="pay-pill" data-pay-mode="Card" aria-checked="false" role="radio">Card</button>
+                <button type="button" class="pay-pill" data-pay-mode="Cash" aria-checked="false" role="radio">Cash</button>
+              </div>
+              <div class="tender-detail-panel" id="pos-walkin-tender-detail"></div>
+            </div>
+
+            <div class="cart-cta-stack">
+              <button type="button" class="btn-crimson-glow btn-full" id="btn-fire-kot">
+                Confirm &amp; Fire KOT <span aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="btn-ghost-full" id="btn-preview-last-receipt">
+                Print / Preview Last Receipt
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PORTAL 3: #kds (Dedicated Kitchen Display, Waiter & Public Board)
+         ========================================================= -->
+    <section class="portal-view" id="portal-kds" data-portal="kds" hidden aria-labelledby="kds-heading">
+      <div class="view-header reveal-item">
+        <div>
+          <p class="eyebrow">CULINARY &amp; FLOOR DISPATCH</p>
+          <h1 id="kds-heading" class="display-title">Kitchen &amp; Floor</h1>
+        </div>
+
+        <div class="segmented-rail" id="kds-portal-rail" role="tablist" aria-label="Kitchen and Floor Subviews">
+          <div class="rail-glider" id="kds-portal-glider" aria-hidden="true"></div>
+          <button type="button" class="rail-pill active" data-kds-tab="kds">
+            Kitchen Display (KDS)
+            <span class="pill-count pill-crimson" id="kds-tab-badge">0</span>
+          </button>
+          <button type="button" class="rail-pill" data-kds-tab="waiter">
+            Waiter Floor Console
+            <span class="pill-count" id="waiter-tab-badge">0</span>
+          </button>
+          <button type="button" class="rail-pill" data-kds-tab="board">
+            Public Token Callboard
+          </button>
+        </div>
+      </div>
+
+      <!-- KDS Tab 1: Kitchen Display -->
+      <div id="kds-panel-kds" class="kds-subpanel">
+        <div class="glass-card batch-prep-strip">
+          <div class="batch-head">
+            <div>
+              <p class="eyebrow">AGGREGATED BATCH PREP STRIP · <span id="kds-live-eta-label">ETA ~12 MIN</span></p>
+              <div class="batch-chips" id="kds-batch-chips"></div>
+            </div>
+            <div class="batch-actions">
+              <button type="button" class="btn-ghost-sm" id="btn-kds-chime" aria-pressed="true">Audio Chime: ON</button>
+              <button type="button" class="btn-ghost-sm" id="btn-kds-86">86 / Sold-Out Toggle</button>
+            </div>
+          </div>
+          <div class="kds-station-bar">
+            <span class="meta-label">STATION FILTER</span>
+            <div class="segmented-rail" id="kds-station-rail" role="tablist" aria-label="Kitchen Station Filter">
+              <div class="rail-glider" id="kds-station-glider" aria-hidden="true"></div>
+              <button type="button" class="rail-pill active" data-kds-station="All">All</button>
+              <button type="button" class="rail-pill" data-kds-station="Tandoor">Tandoor</button>
+              <button type="button" class="rail-pill" data-kds-station="Curry">Curry</button>
+              <button type="button" class="rail-pill" data-kds-station="Continental">Grill / Continental</button>
+              <button type="button" class="rail-pill" data-kds-station="Beverage">Beverage</button>
+            </div>
+          </div>
+        </div>
+        <div class="kds-grid" id="kds-tickets-grid"></div>
+      </div>
+
+      <!-- KDS Tab 2: Waiter Floor Console -->
+      <div id="kds-panel-waiter" class="kds-subpanel" hidden>
+        <div class="waiter-alerts-grid">
+          <article class="glass-card section-block">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">PASS DISPATCH</p>
+                <h2 class="section-title">Food Ready at Pass</h2>
+              </div>
+              <span class="mono meta-label" id="waiter-ready-count">0 READY</span>
+            </div>
+            <div class="waiter-list" id="waiter-ready-list"></div>
+          </article>
+
+          <article class="glass-card section-block">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">CITIZEN TABLE PINGS</p>
+                <h2 class="section-title">Customer Waiter Calls</h2>
+              </div>
+              <span class="mono meta-label text-crimson" id="waiter-calls-count">0 ACTIVE</span>
+            </div>
+            <div class="waiter-list" id="waiter-calls-list"></div>
+          </article>
+        </div>
+
+        <article class="glass-card section-block">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">INTERACTIVE FLOOR MAP</p>
+              <h2 class="section-title">Tables T1–T8</h2>
+            </div>
+          </div>
+          <div class="floor-grid" id="waiter-floor-grid"></div>
+        </article>
+      </div>
+
+      <!-- KDS Tab 3: Public Token Callboard -->
+      <div id="kds-panel-board" class="kds-subpanel" hidden>
+        <div class="callboard-grid">
+          <article class="glass-card callboard-col">
+            <p class="eyebrow">IN PREPARATION</p>
+            <h2 class="section-title">Preparing Now</h2>
+            <div class="callboard-tokens" id="board-preparing-list"></div>
+          </article>
+
+          <article class="glass-card callboard-col callboard-ready-col">
+            <p class="eyebrow">COUNTER COLLECTION</p>
+            <h2 class="section-title">Ready to Collect</h2>
+            <div class="callboard-tokens" id="board-ready-list"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PORTAL 4: #inventory (Dedicated Inventory, BOM & Procurement)
+         ========================================================= -->
+    <section class="portal-view" id="portal-inventory" data-portal="inventory" hidden aria-labelledby="inventory-heading">
+      <div class="view-header reveal-item">
+        <div>
+          <p class="eyebrow">PANTRY LEDGER, BOM GUARD &amp; PROCUREMENT</p>
+          <h1 id="inventory-heading" class="display-title">Inventory &amp; BOM</h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-ghost-sm" id="btn-log-wastage">Log Wastage / Spoilage</button>
+          <button type="button" class="btn-crimson-glow" id="btn-auto-po">
+            <span>Auto-Generate PO (<span id="auto-po-eligible-count">0</span> Below ROP)</span>
+          </button>
+          <button type="button" class="btn-solid-white" id="btn-add-ingredient">+ Add Ingredient</button>
+        </div>
+      </div>
+
+      <section class="glass-card section-block reveal-item" aria-labelledby="po-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">SUPPLIER AUTO-PROCUREMENT</p>
+            <h2 id="po-heading" class="section-title">Purchase Orders</h2>
+          </div>
+          <span class="mono meta-label" id="po-total-pending-label">0 PENDING</span>
+        </div>
+        <div class="po-list" id="po-list"></div>
+      </section>
+
+      <section class="glass-card section-block reveal-item" aria-labelledby="pantry-heading">
+        <div class="section-head pantry-head">
+          <div>
+            <p class="eyebrow">SOFT-RESERVED VS. COMMITTED BOM GUARD</p>
+            <h2 id="pantry-heading" class="section-title">Live Stock &amp; Red-Alert ROP</h2>
+          </div>
+          <div class="pantry-controls">
+            <div class="input-icon-wrap">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              <input type="text" id="pantry-search" class="text-input" placeholder="Search ingredients..." autocomplete="off" aria-label="Search pantry ingredients" />
+            </div>
+            <div class="segmented-rail" id="pantry-filter-rail" role="tablist" aria-label="Stock Status Filter">
+              <div class="rail-glider" id="pantry-filter-glider" aria-hidden="true"></div>
+              <button type="button" class="rail-pill active" data-pantry-filter="All">All</button>
+              <button type="button" class="rail-pill" data-pantry-filter="Critical">Critical</button>
+              <button type="button" class="rail-pill" data-pantry-filter="Low">Low</button>
+              <button type="button" class="rail-pill" data-pantry-filter="Healthy">Healthy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="erp-table-wrap">
+          <table class="erp-table" id="pantry-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ingredient</th>
+                <th>Available</th>
+                <th>Soft-Rsv</th>
+                <th>Committed</th>
+                <th>ROP</th>
+                <th>Unit Cost</th>
+                <th>Status</th>
+                <th class="th-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="pantry-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="mobile-card-list" id="pantry-mobile-cards"></div>
+      </section>
+
+      <section class="glass-card section-block reveal-item" aria-labelledby="bom-inspector-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">RECIPE BOM COST INSPECTOR</p>
+            <h2 id="bom-inspector-heading" class="section-title">Dish Recipe Costing &amp; Max Servings</h2>
+          </div>
+          <span class="mono meta-label">EXPAND DISH FOR INGREDIENT WEIGHTS</span>
+        </div>
+        <div class="bom-accordion-list" id="inv-bom-list"></div>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         PORTAL 5: #finance (Dedicated Finance, GST & Payroll)
+         ========================================================= -->
+    <section class="portal-view" id="portal-finance" data-portal="finance" hidden aria-labelledby="finance-heading">
+      <div class="view-header reveal-item">
+        <div>
+          <p class="eyebrow">AUTOMATED P&amp;L, GST &amp; PAYROLL</p>
+          <h1 id="finance-heading" class="display-title">Finance &amp; Payroll</h1>
+        </div>
+        <div class="header-actions">
+          <span class="food-cost-pill mono" id="fin-food-cost-pill">FOOD COST: 24.0% · OPTIMAL</span>
+          <button type="button" class="btn-solid-white" id="btn-finance-export">Export P&amp;L CSV ↗</button>
+        </div>
+      </div>
+
+      <div class="finance-hero-grid">
+        <article class="glass-card telemetry-card reveal-item">
+          <div class="hud-bracket hud-tl" aria-hidden="true"></div>
+          <div class="hud-bracket hud-tr" aria-hidden="true"></div>
+          <div class="hud-bracket hud-bl" aria-hidden="true"></div>
+          <div class="hud-bracket hud-br" aria-hidden="true"></div>
+          <div class="card-top-row">
+            <div>
+              <p class="eyebrow">HOURLY REVENUE VS. RECIPE COGS</p>
+              <h2 class="card-heading">Margin Telemetry Curve</h2>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch swatch-cobalt"></span> Revenue (₹)</span>
+              <span class="legend-item"><span class="legend-swatch swatch-muted"></span> Recipe COGS (₹)</span>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="finance-chart-wrap">
+            <svg id="revenue-bezier-svg" class="telemetry-svg" viewBox="0 0 720 250" role="img" aria-label="Hourly revenue and COGS Bezier curve"></svg>
+            <div class="chart-tooltip" id="revenue-chart-tooltip" hidden></div>
+          </div>
+          <div class="telemetry-foot">
+            <div class="foot-metric">
+              <span class="meta-label">TOTAL CGST (2.5%)</span>
+              <span class="mono foot-val" id="fin-cgst-total">₹0.00</span>
+            </div>
+            <div class="foot-metric">
+              <span class="meta-label">TOTAL SGST (2.5%)</span>
+              <span class="mono foot-val" id="fin-sgst-total">₹0.00</span>
+            </div>
+            <div class="foot-metric">
+              <span class="meta-label">COMBINED GST LIABILITY</span>
+              <span class="mono foot-val" id="fin-gst-total">₹0.00</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-card section-block reveal-item" aria-labelledby="pnl-heading">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">LIVE AUTOMATED P&amp;L</p>
+              <h2 id="pnl-heading" class="section-title">Operating Profit Statement</h2>
+            </div>
+            <span class="mono pnl-margin-badge" id="pnl-margin-badge">0.0% NET</span>
+          </div>
+          <div class="pnl-rows">
+            <div class="pnl-row"><span>Gross Sales (Paid Orders)</span><strong class="mono" id="pnl-gross-sales">₹0</strong></div>
+            <div class="pnl-row pnl-deduct"><span>− Exact Recipe COGS</span><strong class="mono" id="pnl-cogs">-₹0</strong></div>
+            <div class="pnl-row pnl-deduct"><span>− Wastage &amp; Spoilage Loss</span><strong class="mono text-crimson" id="pnl-wastage">-₹0</strong></div>
+            <div class="pnl-row pnl-deduct"><span>− Restock PO Expenses</span><strong class="mono" id="pnl-po-expenses">-₹0</strong></div>
+            <div class="pnl-row pnl-deduct"><span>− Active Staff Shift Payroll</span><strong class="mono" id="pnl-payroll">-₹0</strong></div>
+            <div class="pnl-row pnl-net"><span>= Net Operating Profit</span><strong class="mono" id="pnl-net-profit">₹0</strong></div>
+          </div>
+          <div class="smart-recs-box" id="fin-smart-recs"></div>
+        </article>
+      </div>
+
+      <div class="finance-bottom-grid">
+        <article class="glass-card section-block reveal-item" aria-labelledby="whatif-heading">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">MARGIN STRESS TEST</p>
+              <h2 id="whatif-heading" class="section-title">What-If Margin Simulator</h2>
+            </div>
+            <button type="button" class="btn-ghost-sm" id="btn-reset-whatif">Reset</button>
+          </div>
+          <div class="simulator-sliders">
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="sim-inflation">Ingredient Cost Inflation</label>
+                <span class="mono slider-readout" id="sim-inflation-val">0%</span>
+              </div>
+              <input type="range" id="sim-inflation" min="-10" max="35" step="1" value="0" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="sim-discount">Average Menu Discount</label>
+                <span class="mono slider-readout" id="sim-discount-val">0%</span>
+              </div>
+              <input type="range" id="sim-discount" min="0" max="25" step="1" value="0" />
+            </div>
+          </div>
+          <div class="simulator-results">
+            <div class="sim-stat"><span class="meta-label">PROJ. NET MARGIN</span><strong class="mono sim-big" id="sim-proj-margin">0.0%</strong></div>
+            <div class="sim-stat"><span class="meta-label">PROJ. NET PROFIT</span><strong class="mono sim-big" id="sim-proj-profit">₹0</strong></div>
+            <div class="sim-stat"><span class="meta-label">BREAK-EVEN ORDERS</span><strong class="mono sim-big" id="sim-breakeven">0</strong></div>
+          </div>
+        </article>
+
+        <article class="glass-card section-block reveal-item" aria-labelledby="staff-heading">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">SHIFT PAYROLL &amp; CHEF CAPACITY ENGINE</p>
+              <h2 id="staff-heading" class="section-title">Staff Shift Roster</h2>
+            </div>
+            <button type="button" class="btn-ghost-sm" id="btn-add-staff">+ Add Staff</button>
+          </div>
+          <div class="staff-roster-list" id="staff-roster-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PORTAL 6: #admin (Master Admin Command — Complete Record)
+         ========================================================= -->
+    <section class="portal-view" id="portal-admin" data-portal="admin" hidden aria-labelledby="admin-heading">
+      <div class="view-header reveal-item">
+        <div>
+          <p class="eyebrow">MASTER EXECUTIVE COMMAND · FULL SYSTEM RECORD</p>
+          <h1 id="admin-heading" class="display-title">Master Admin</h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-solid-white" id="btn-export-csv">Export CSV ↗</button>
+          <button type="button" class="btn-cobalt" id="btn-print-master">Print Master Report</button>
+          <button type="button" class="btn-ghost-sm" id="btn-load-demo">Load Rich Demo Data</button>
+          <button type="button" class="btn-danger-ghost" id="btn-reset-workspace">Reset Workspace</button>
+        </div>
+      </div>
+
+      <!-- Unified Cross-Portal KPIs -->
+      <div class="admin-kpi-grid reveal-item">
+        <article class="glass-card kpi-card"><span class="eyebrow">ACTIVE TOKENS</span><div class="kpi-value-sm mono" id="adm-kpi-tokens">0</div><p class="kpi-sub">Pending + Kitchen + Ready</p></article>
+        <article class="glass-card kpi-card"><span class="eyebrow">ACTIVE FLOOR TABLES</span><div class="kpi-value-sm mono" id="adm-kpi-tables">0 / 8</div><p class="kpi-sub">Live floor utilization</p></article>
+        <article class="glass-card kpi-card"><span class="eyebrow">DYNAMIC PREP ETA</span><div class="kpi-value-sm mono" id="adm-kpi-prep">~12 min</div><p class="kpi-sub" id="adm-kpi-chef-cap">Chef-capacity live model</p></article>
+        <article class="glass-card kpi-card"><span class="eyebrow">FOOD COST %</span><div class="kpi-value-sm mono" id="adm-kpi-foodcost">24.0%</div><p class="kpi-sub" id="adm-kpi-stock">3 Critical stock items</p></article>
+        <article class="glass-card kpi-card"><span class="eyebrow">NET PROFIT</span><div class="kpi-value-sm mono" id="adm-kpi-profit">₹0</div><p class="kpi-sub" id="adm-kpi-margin">0.0% operating margin</p></article>
+      </div>
+
+      <!-- Proactive Smart Diagnostics Strip -->
+      <section class="glass-card section-block reveal-item" aria-label="Smart Operations Diagnostics">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">REAL-TIME PROFIT &amp; STOCK DIAGNOSTICS</p>
+            <h2 class="section-title">Proactive Smart Recommendations</h2>
+          </div>
+          <span class="mono meta-label" id="adm-health-tag">SYSTEM OPTIMAL</span>
+        </div>
+        <div class="smart-recs-grid" id="adm-smart-recs"></div>
+      </section>
+
+      <!-- Live Floor Snapshot + Menu Engineering Matrix -->
+      <div class="admin-mid-grid">
+        <article class="glass-card section-block reveal-item">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">HOSPITALITY BCG MATRIX</p>
+              <h2 class="section-title">Menu Engineering Quadrant</h2>
+            </div>
+            <span class="mono meta-label">MARGIN ₹ VS VOLUME</span>
+          </div>
+          <div class="svg-chart-wrap" id="matrix-chart-wrap">
+            <svg id="matrix-scatter-svg" class="telemetry-svg" viewBox="0 0 560 290" role="img" aria-label="Menu engineering scatter matrix"></svg>
+            <div class="chart-tooltip" id="matrix-chart-tooltip" hidden></div>
+          </div>
+        </article>
+
+        <article class="glass-card section-block reveal-item">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">MENU MANAGER CRUD</p>
+              <h2 class="section-title">Live Dish Catalog (Synced to Citizen &amp; POS)</h2>
+            </div>
+            <button type="button" class="btn-crimson-glow btn-sm" id="btn-admin-add-dish">+ Add Dish</button>
+          </div>
+          <div class="admin-menu-list" id="admin-menu-list"></div>
+        </article>
+      </div>
+
+      <!-- Immutable Audit Log + Live Floor Overview -->
+      <div class="admin-bottom-grid">
+        <article class="glass-card section-block reveal-item">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">CROSS-MODULE AUDIT TRAIL</p>
+              <h2 class="section-title">Immutable System Audit Log</h2>
+            </div>
+            <div class="input-icon-wrap" style="width: 210px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              <input type="text" id="admin-audit-search" class="text-input" placeholder="Filter audit log..." autocomplete="off" aria-label="Filter audit log" />
+            </div>
+          </div>
+          <div class="audit-stream" id="audit-stream"></div>
+        </article>
+
+        <article class="glass-card section-block reveal-item">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">FLOOR TELEMETRY</p>
+              <h2 class="section-title">Live Table State (T1–T8)</h2>
+            </div>
+          </div>
+          <div class="floor-grid floor-grid-compact" id="admin-floor-grid"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Frosted Slide-Over Detail / Edit Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="glass-drawer" id="erp-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow" id="drawer-eyebrow">INSPECTOR</p>
+        <h2 class="section-title" id="drawer-title">Edit Record</h2>
+      </div>
+      <button type="button" class="icon-btn" id="btn-close-drawer" aria-label="Close Drawer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Ctrl+K Portal Switcher & Command Palette -->
+  <div class="modal-backdrop" id="cmd-backdrop" hidden>
+    <div class="glass-modal cmd-modal" role="dialog" aria-modal="true" aria-label="Portal Switcher">
+      <div class="cmd-search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Switch portal, jump to token, or run action..." autocomplete="off" />
+        <kbd class="kbd-chip">ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmd-results" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- Receipt / QR Scanner / Wastage / Confirmation Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="glass-modal erp-modal" id="erp-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow" id="modal-eyebrow">DOCUMENT</p>
+          <h2 class="section-title" id="modal-title">Preview</h2>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-modal" aria-label="Close Modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Print-Only Sheet -->
+  <div id="print-sheet" class="print-only" aria-hidden="true"></div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
